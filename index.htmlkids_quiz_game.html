@@ -1,0 +1,464 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'Nunito', sans-serif; }
+
+  .game-wrap {
+    background: linear-gradient(135deg, #FFF9E6 0%, #E8F8FF 100%);
+    border-radius: 24px;
+    padding: 0;
+    overflow: hidden;
+    min-height: 520px;
+    border: 3px solid #FFD166;
+    position: relative;
+  }
+
+  .header {
+    background: #FF6B6B;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid #E85555;
+  }
+
+  .site-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: white;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+
+  .score-badge {
+    background: #FFD166;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #333;
+    border: 2px solid #FFBA00;
+  }
+
+  .screen { display: none; padding: 24px; }
+  .screen.active { display: block; }
+
+  /* ACCUEIL */
+  .hero {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+
+  .hero-emoji {
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 12px;
+    animation: bounce 1.2s infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+
+  .hero h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: #FF6B6B;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 24px;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto 20px;
+  }
+
+  .cat-btn {
+    background: white;
+    border: 3px solid #E0E0E0;
+    border-radius: 16px;
+    padding: 16px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .cat-btn:hover { transform: scale(1.04); border-color: #FF6B6B; box-shadow: 0 4px 12px rgba(255,107,107,0.2); }
+
+  .cat-btn .cat-icon { font-size: 36px; display: block; margin-bottom: 6px; }
+  .cat-btn .cat-name { font-weight: 800; font-size: 14px; color: #333; }
+
+  .cat-btn.animals { border-color: #4ECDC4; }
+  .cat-btn.animals:hover { border-color: #4ECDC4; box-shadow: 0 4px 12px rgba(78,205,196,0.3); }
+  .cat-btn.numbers { border-color: #FFD166; }
+  .cat-btn.numbers:hover { border-color: #FFD166; box-shadow: 0 4px 12px rgba(255,209,102,0.3); }
+  .cat-btn.nature { border-color: #6BCC7A; }
+  .cat-btn.nature:hover { border-color: #6BCC7A; box-shadow: 0 4px 12px rgba(107,204,122,0.3); }
+  .cat-btn.world { border-color: #A78BFA; }
+  .cat-btn.world:hover { border-color: #A78BFA; box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
+
+  /* QUIZ */
+  .progress-bar-wrap {
+    background: #E8E8E8;
+    border-radius: 10px;
+    height: 10px;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, #FF6B6B, #FFD166);
+    height: 10px;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .question-num {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .question-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    text-align: center;
+    min-height: 64px;
+  }
+
+  .answers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .ans-btn {
+    background: white;
+    border: 3px solid #D0D0D0;
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.15s;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .ans-btn:hover:not(:disabled) { transform: scale(1.04); border-color: #FF6B6B; background: #FFF4F4; }
+  .ans-btn.correct { background: #E8FAE8; border-color: #4CAF50; color: #2E7D32; }
+  .ans-btn.wrong { background: #FDECEA; border-color: #E74C3C; color: #B71C1C; }
+  .ans-btn:disabled { cursor: default; }
+
+  .feedback {
+    text-align: center;
+    margin-top: 16px;
+    min-height: 28px;
+  }
+
+  .feedback-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+  }
+
+  .feedback-text.good { color: #4CAF50; }
+  .feedback-text.bad { color: #E74C3C; }
+
+  .next-btn {
+    display: block;
+    margin: 16px auto 0;
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 32px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.15s;
+    display: none;
+  }
+
+  .next-btn:hover { transform: scale(1.05); }
+
+  /* RÉSULTAT */
+  .result-screen {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .result-emoji { font-size: 80px; line-height: 1; }
+  .result-title { font-family: 'Fredoka One', cursive; font-size: 28px; color: #FF6B6B; margin: 12px 0 8px; }
+  .result-score { font-size: 48px; font-weight: 800; color: #333; margin-bottom: 6px; }
+  .result-msg { font-size: 16px; color: #666; margin-bottom: 24px; }
+
+  .replay-btn {
+    background: #FFD166;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 36px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: transform 0.15s;
+    border: 3px solid #FFBA00;
+  }
+
+  .replay-btn:hover { transform: scale(1.05); }
+
+  .home-btn {
+    background: white;
+    border: 3px solid #D0D0D0;
+    border-radius: 30px;
+    padding: 14px 36px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: #555;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .home-btn:hover { transform: scale(1.05); }
+
+  .stars { font-size: 40px; letter-spacing: 6px; margin-bottom: 12px; }
+
+  .deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.18;
+    font-size: 32px;
+  }
+  .deco.d1 { top: 60px; left: 12px; }
+  .deco.d2 { top: 100px; right: 16px; }
+  .deco.d3 { bottom: 40px; left: 20px; }
+  .deco.d4 { bottom: 80px; right: 12px; }
+</style>
+
+<div class="game-wrap">
+  <div class="deco d1">🌟</div>
+  <div class="deco d2">🎈</div>
+  <div class="deco d3">🍭</div>
+  <div class="deco d4">🎉</div>
+
+  <div class="header">
+    <span class="site-title">🎮 KidQuiz !</span>
+    <span class="score-badge" id="score-display">⭐ 0 pts</span>
+  </div>
+
+  <!-- ACCUEIL -->
+  <div class="screen active" id="home-screen">
+    <div class="hero">
+      <div class="hero-emoji">🦁</div>
+      <h2>Prêt à jouer ?</h2>
+      <p>Choisis une catégorie et réponds aux questions !</p>
+    </div>
+    <div class="category-grid">
+      <button class="cat-btn animals" onclick="startQuiz('animals')">
+        <span class="cat-icon">🐾</span>
+        <span class="cat-name">Animaux</span>
+      </button>
+      <button class="cat-btn numbers" onclick="startQuiz('numbers')">
+        <span class="cat-icon">🔢</span>
+        <span class="cat-name">Chiffres</span>
+      </button>
+      <button class="cat-btn nature" onclick="startQuiz('nature')">
+        <span class="cat-icon">🌿</span>
+        <span class="cat-name">Nature</span>
+      </button>
+      <button class="cat-btn world" onclick="startQuiz('world')">
+        <span class="cat-icon">🌍</span>
+        <span class="cat-name">Le Monde</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="quiz-screen">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="question-num" id="q-num">Question 1 / 5</div>
+    <div class="question-text" id="q-text">...</div>
+    <div class="answers-grid" id="answers-grid"></div>
+    <div class="feedback"><span class="feedback-text" id="feedback-text"></span></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Suivant ➡️</button>
+  </div>
+
+  <!-- RÉSULTAT -->
+  <div class="screen" id="result-screen">
+    <div class="result-screen">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <div class="stars" id="result-stars">⭐⭐⭐</div>
+      <div class="result-title" id="result-title">Bravo !</div>
+      <div class="result-score" id="result-score">5 / 5</div>
+      <div class="result-msg" id="result-msg">Tu es un champion !</div>
+      <button class="replay-btn" id="replay-btn">🔄 Rejouer</button>
+      <button class="home-btn" onclick="goHome()">🏠 Accueil</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const quizData = {
+  animals: [
+    { q: "Quel animal fait « Miaou » ?", a: ["Le chat","Le chien","La vache","Le coq"], correct: 0 },
+    { q: "Quel animal a une trompe ?", a: ["Le lion","L'éléphant","Le zèbre","Le singe"], correct: 1 },
+    { q: "Combien de pattes a une araignée ?", a: ["4","6","8","10"], correct: 2 },
+    { q: "Quel animal saute et vit en Australie ?", a: ["Le panda","Le kangourou","Le koala","L'autruche"], correct: 1 },
+    { q: "Quel oiseau ne peut pas voler ?", a: ["L'aigle","Le perroquet","Le pingouin","Le moineau"], correct: 2 },
+  ],
+  numbers: [
+    { q: "Combien font 3 + 4 ?", a: ["6","7","8","9"], correct: 1 },
+    { q: "Quel est le double de 5 ?", a: ["8","9","10","11"], correct: 2 },
+    { q: "Combien font 10 - 3 ?", a: ["5","6","7","8"], correct: 2 },
+    { q: "Quel nombre vient après 19 ?", a: ["18","20","21","22"], correct: 1 },
+    { q: "Combien font 2 × 4 ?", a: ["6","7","8","9"], correct: 2 },
+  ],
+  nature: [
+    { q: "De quelle couleur est la chlorophylle ?", a: ["Jaune","Rouge","Verte","Bleue"], correct: 2 },
+    { q: "Qu'est-ce que les fleurs fabriquent avec le soleil ?", a: ["De l'eau","De l'énergie","Du miel","Du vent"], correct: 1 },
+    { q: "Où vivent les poissons ?", a: ["Dans les arbres","Sous la terre","Dans l'eau","Dans le sable"], correct: 2 },
+    { q: "Quel fruit pousse sur un arbre ?", a: ["La carotte","La pomme","La tomate","L'oignon"], correct: 1 },
+    { q: "Qu'est-ce que les abeilles produisent ?", a: ["Du lait","Du miel","Du sucre","Du jus"], correct: 1 },
+  ],
+  world: [
+    { q: "Quelle est la couleur du ciel par beau temps ?", a: ["Vert","Jaune","Bleu","Rose"], correct: 2 },
+    { q: "De quel pays vient la pizza ?", a: ["France","Espagne","Italie","Portugal"], correct: 2 },
+    { q: "Quel continent est le plus chaud ?", a: ["L'Europe","L'Asie","L'Afrique","L'Océanie"], correct: 2 },
+    { q: "Dans quelle langue dit-on « hello » ?", a: ["Français","Espagnol","Allemand","Anglais"], correct: 3 },
+    { q: "Quelle est la plus haute montagne du monde ?", a: ["Les Alpes","L'Everest","Le Kilimandjaro","Le Mont Blanc"], correct: 1 },
+  ]
+};
+
+let currentCategory = '';
+let questions = [];
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz(cat) {
+  currentCategory = cat;
+  questions = quizData[cat];
+  currentQ = 0;
+  score = 0;
+  updateScore();
+  showScreen('quiz-screen');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const total = questions.length;
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = `Question ${currentQ+1} / ${total}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('feedback-text').textContent = '';
+  document.getElementById('next-btn').style.display = 'none';
+
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  const grid = document.getElementById('answers-grid');
+  grid.innerHTML = '';
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ans-btn';
+    btn.textContent = ans;
+    btn.onclick = () => checkAnswer(i);
+    grid.appendChild(btn);
+  });
+}
+
+function checkAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.ans-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (i === q.correct) {
+    btns[i].classList.add('correct');
+    score += 20;
+    updateScore();
+    document.getElementById('feedback-text').className = 'feedback-text good';
+    document.getElementById('feedback-text').textContent = '🎉 Bravo, c\'est vrai !';
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    document.getElementById('feedback-text').className = 'feedback-text bad';
+    document.getElementById('feedback-text').textContent = '❌ Pas tout à fait... essaie encore !';
+  }
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = currentQ + 1 < questions.length ? 'Suivant ➡️' : 'Voir les résultats 🏆';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const total = questions.length * 20;
+  const pct = score / total;
+  let emoji, stars, title, msg;
+
+  if (pct >= 0.8) {
+    emoji = '🏆'; stars = '⭐⭐⭐'; title = 'Champion(ne) !'; msg = 'Félicitations, tu es extraordinaire !';
+  } else if (pct >= 0.5) {
+    emoji = '😊'; stars = '⭐⭐'; title = 'Bien joué !'; msg = 'Continue comme ça, tu apprends vite !';
+  } else {
+    emoji = '💪'; stars = '⭐'; title = 'Continue !'; msg = 'Réessaie, tu vas y arriver !';
+  }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-stars').textContent = stars;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-score').textContent = score + ' / ' + total + ' pts';
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('replay-btn').onclick = () => startQuiz(currentCategory);
+
+  document.getElementById('progress-bar').style.width = '100%';
+  showScreen('result-screen');
+}
+
+function goHome() {
+  score = 0;
+  updateScore();
+  showScreen('home-screen');
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = '⭐ ' + score + ' pts';
+}
+</script>
